@@ -25,17 +25,15 @@ python3 app.py
 
 Then open **http://localhost:6991** in your browser.
 
-Copy the committed `.env.example` to an ignored `.env`, then set a new private signing key and administrator password. The source has public development defaults; do not deploy with them. See section 3 below for every setting.
+Copy the committed `.env.example` to an ignored `.env`, then set a new private signing key and administrator password. Missing or empty values now stop startup; the public development defaults have been removed. See section 3 below for every setting.
 
-The SQLite database (`instance/abaksa.db`) and the default admin account are
-created automatically the first time you run the app. Nothing needs to be set
-up by hand.
+The SQLite database (`instance/abaksa.db`) and admin account are created automatically after you configure private credentials.
 
 | | |
 |---|---|
 | **Customer portal** | http://localhost:6991/login |
 | **Admin panel** | http://localhost:6991/admin |
-| **Default admin login** | username `admin`, password whatever is set as `ADMIN_PASSWORD` in `.env` (ships as `admin123`) |
+| **Default admin login** | username `admin`, password whatever is set as `ADMIN_PASSWORD` in `.env` (no default password) |
 
 ---
 
