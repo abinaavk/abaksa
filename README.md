@@ -1,5 +1,12 @@
 # ABAKSA - Electricity Billing Management System (Web Edition)
 
+Electricity billing management app with Flask, SQLite, customer accounts and an admin portal.
+
+**Tech stack:** Python, Flask, SQLite, Jinja, vanilla JavaScript, ReportLab and optional Google OAuth/SMTP.
+
+**Status:** TODO — owner to confirm active / finished / archived. See the existing verification notes for current implementation limits.
+
+
 A full web version of the ABAKSA billing system, rebuilt from the ground up with
 **Flask + SQLite3**, a Jinja2 templated frontend, and vanilla JS - no frontend
 framework, no build step. Dark/light theme, mobile-responsive layout, Google
@@ -11,24 +18,22 @@ sign-in, and a separate admin panel gated behind `/admin`.
 
 ```bash
 pip install -r requirements.txt
+cp .env.example .env
+# Set a fresh SECRET_KEY and ADMIN_PASSWORD in .env before starting.
 python3 app.py
 ```
 
-Then open **http://localhost:5000** in your browser.
+Then open **http://localhost:6991** in your browser.
 
-A `.env` file is already included with working defaults so the app runs
-immediately - but **change `ADMIN_PASSWORD` before putting this anywhere
-public.** See section 3 below for every setting.
+Copy the committed `.env.example` to an ignored `.env`, then set a new private signing key and administrator password. Missing or empty values now stop startup; the public development defaults have been removed. See section 3 below for every setting.
 
-The SQLite database (`instance/abaksa.db`) and the default admin account are
-created automatically the first time you run the app. Nothing needs to be set
-up by hand.
+The SQLite database (`instance/abaksa.db`) and admin account are created automatically after you configure private credentials.
 
 | | |
 |---|---|
-| **Customer portal** | http://localhost:5000/login |
-| **Admin panel** | http://localhost:5000/admin |
-| **Default admin login** | username `admin`, password whatever is set as `ADMIN_PASSWORD` in `.env` (ships as `admin123`) |
+| **Customer portal** | http://localhost:6991/login |
+| **Admin panel** | http://localhost:6991/admin |
+| **Default admin login** | username `admin`, password whatever is set as `ADMIN_PASSWORD` in `.env` (no default password) |
 
 ---
 
@@ -62,7 +67,7 @@ abaksa_web/
 ├── tests/test_functional.py                          # end-to-end route tests
 ├── requirements.txt
 ├── .env.example                                        # copy to .env and fill in
-└── .env                                                  # ready-to-run dev defaults
+└── .env                                                  # private local settings (not committed)
 ```
 
 ---
@@ -71,7 +76,7 @@ abaksa_web/
 
 | Variable | Required? | What it does |
 |---|---|---|
-| `SECRET_KEY` | Yes | Signs login session cookies. Already set to a random value. |
+| `SECRET_KEY` | Yes | Signs login session cookies. Generate and set a private random value. |
 | `FLASK_HOST` / `FLASK_PORT` / `FLASK_DEBUG` | No | Dev server settings. |
 | `BASE_URL` | Yes for Google login | Used to build the Google OAuth redirect URL. |
 | `ADMIN_USERNAME` / `ADMIN_PASSWORD` | Yes | The one built-in admin account. **The password is re-applied from `.env` every time the app restarts** - so whoever controls this file controls the master login. |
@@ -103,7 +108,7 @@ rows and are *not* tied to `.env`.
 
 1. Go to the [Google Cloud Console credentials page](https://console.cloud.google.com/apis/credentials).
 2. Create an **OAuth 2.0 Client ID** (application type: Web application).
-3. Add this as an **authorized redirect URI**: `http://localhost:5000/auth/google/callback`
+3. Add this as an **authorized redirect URI**: `http://localhost:6991/auth/google/callback`
    (swap in your real domain once deployed).
 4. Copy the Client ID and Client Secret into `.env` as `GOOGLE_CLIENT_ID` and
    `GOOGLE_CLIENT_SECRET`.
@@ -183,3 +188,7 @@ database you care about.
 - There's no CSRF token on forms yet (Flask-WTF was intentionally left out
   to keep the stack minimal) - add `Flask-WTF` if this goes to production
   with untrusted users.
+
+## Reuse
+
+TODO: Confirm whether this project is intended for reuse and choose a project license. Existing dependency/font/vendor notices keep their own terms; they do not license this entire repository.

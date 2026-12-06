@@ -6,3 +6,25 @@ bills/*.pdf
 backups/*.db
 exports/*.csv
 .DS_Store
+
+# Local credentials and runtime files
+.env.*
+!.env.example
+!.env.*.example
+*.key
+*.pem
+session.key
+.venv/
+venv/
+node_modules/
+*.py[cod]
+.pytest_cache/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.log
+*.bak
+.paperclip/
